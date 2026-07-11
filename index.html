@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c2a20">
+<title>WAYFINDER: Bramble Bell Isle — v0.1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <div class="start-card">
+      <div class="start-eyebrow">Portrait Vertical Slice · v0.1</div>
+      <h1 class="start-title">WAYFINDER</h1>
+      <div class="start-subtitle">Bramble Bell Isle</div>
+      <p class="start-blurb">Bell Meadow is waiting. Cross the broken bridge, recover a Resonance Note, and find your way back.</p>
+      <button id="btn-play" class="btn-primary">Play</button>
+      <div class="start-controls-hint">
+        <span class="hint-mobile">Touch: left stick to move, drag to look</span>
+        <span class="hint-desktop">Desktop: WASD to move, drag mouse to look, Space to jump</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME VIEWPORT -->
+  <div id="viewport" hidden>
+    <canvas id="scene"></canvas>
+
+    <!-- CAMERA DRAG SURFACE (sits under HUD/controls, above canvas) -->
+    <div id="camera-drag-layer"></div>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-zone hud-top-left">
+        <div class="hud-pill" id="hud-notes">
+          <span class="hud-pill-icon">◆</span>
+          <span class="hud-pill-label">RESONANCE</span>
+          <span class="hud-pill-value" id="notes-value">0/1</span>
+        </div>
+        <div class="hud-pill hud-pill-dim" id="hud-chimes">
+          <span class="hud-pill-icon">○</span>
+          <span class="hud-pill-label">CHIMES</span>
+          <span class="hud-pill-value" id="chimes-value">0/10</span>
+        </div>
+      </div>
+
+      <div class="hud-zone hud-top-center">
+        <div id="hud-message" class="hud-message"></div>
+      </div>
+
+      <div class="hud-zone hud-top-right">
+        <button id="btn-recenter" class="icon-btn" aria-label="Recenter camera" title="Recenter camera">
+          <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        </button>
+        <button id="btn-pause" class="icon-btn" aria-label="Pause" title="Pause">
+          <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <div class="hud-zone hud-lower-status">
+        <div id="focus-readout" class="focus-readout hidden">
+          <span class="focus-label">FOCUSED</span>
+          <span id="focus-state" class="focus-state">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOUCH CONTROLS (pointer-event driven; also usable with a mouse) -->
+    <div id="touch-controls">
+      <div id="joystick-zone" class="control-zone">
+        <div id="joystick-base">
+          <div id="joystick-knob"></div>
+        </div>
+      </div>
+
+      <div id="action-zone" class="control-zone">
+        <button id="btn-pulse" class="action-btn action-pulse" aria-label="Resonance Pulse">
+          <span class="action-glyph">✦</span>
+          <span class="action-name">PULSE</span>
+        </button>
+        <button id="btn-shift" class="action-btn action-shift" aria-label="Shift terrain state">
+          <span class="action-glyph">◆</span>
+          <span class="action-name">SHIFT</span>
+        </button>
+        <button id="btn-jump" class="action-btn action-jump" aria-label="Jump">
+          <span class="action-glyph">▲</span>
+          <span class="action-name">JUMP</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- FALL RECOVERY FADE -->
+    <div id="fall-fade"></div>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="pause-overlay" class="hidden">
+      <div class="pause-card">
+        <div class="pause-title">Paused</div>
+        <button id="btn-resume" class="btn-primary">Resume</button>
+        <div class="pause-hint">Game state and inputs are held while paused.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
